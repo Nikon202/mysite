@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Китоврас — Покрасочные материалы для строительных работ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        body {
+            background: #f5f5f7;
+            color: #1d1d1f;
+            line-height: 1.6;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #1dd1a1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #1d1d1f;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff6b6b;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .burger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 5px;
+            color: #1d1d1f;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            padding: 100px 30px;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 35px;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: white;
+            color: #764ba2;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.3s;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .features {
+            max-width: 1200px;
+            margin: -60px auto 0;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 30px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .category {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .category:hover,
+        .category.active {
+            border-color: #ff6b6b;
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.15);
+        }
+
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .cat-beton .category-icon { background: linear-gradient(135deg, #a29bfe, #6c5ce7); }
+        .cat-grunt .category-icon { background: linear-gradient(135deg, #1dd1a1, #10ac84); }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .product {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .product-img-container {
+            height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #f8f9fa;
+            position: relative;
+        }
+
+        .product-img-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* Слайдер */
+        .product-slider {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-track {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .slide img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 22px;
+            font-weight: 700;
+            color: #333;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            transition: background 0.3s;
+        }
+
+        .slider-btn:hover {
+            background: white;
+        }
+
+        .slider-prev { left: 10px; }
+        .slider-next { right: 10px; }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 2;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .dot.active {
+            background: white;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-info h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .product-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .feature-item {
+            font-size: 13px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .feature-item::before {
+            content: '✓';
+            color: #1dd1a1;
+            font-weight: 700;
+        }
+
+        .product-desc {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .product-surfaces {
+            margin-bottom: 20px;
+            padding: 12px;
+            background: #fff9e6;
+            border-radius: 10px;
+            border-left: 3px solid #feca57;
+        }
+
+        .product-surfaces h4 {
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .surfaces-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .surface-tag {
+            background: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            border: 1px solid #e0e0e0;
+        }
+
+        /* Выбор веса */
+        .weight-selector {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .weight-selector h4 {
+            font-size: 14px;
+            margin-bottom: 12px;
+            color: #333;
+        }
+
+        .weight-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .weight-btn {
+            padding: 10px 20px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .weight-btn:hover {
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        .weight-btn.active {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+            border-color: #ff6b6b;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        footer {
+            background: #1d1d1f;
+            color: white;
+            padding: 60px 30px;
+            text-align: center;
+        }
+
+        footer a {
+            color: #feca57;
+            text-decoration: none;
+        }
+
+        /* ===== МОБИЛЬНАЯ ОПТИМИЗАЦИЯ ===== */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 14px 20px;
+            }
+
+            .burger {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                border-top: 1px solid #eee;
+            }
+
+            nav ul.open {
+                display: flex;
+            }
+
+            nav a {
+                display: block;
+                padding: 8px 0;
+                font-size: 16px;
+            }
+
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+                margin-bottom: 25px;
+            }
+
+            .hero-btn {
+                padding: 14px 30px;
+                font-size: 15px;
+            }
+
+            .features {
+                margin-top: -40px;
+                padding: 0 20px;
+                gap: 15px;
+                grid-template-columns: 1fr;
+            }
+
+            .feature-card {
+                padding: 25px 20px;
+            }
+
+            .feature-icon {
+                font-size: 40px;
+            }
+
+            .section {
+                margin: 50px auto;
+                padding: 0 20px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .section-subtitle {
+                font-size: 14px;
+                margin-bottom: 30px;
+            }
+
+            .categories {
+                gap: 15px;
+            }
+
+            .category {
+                padding: 25px 15px;
+            }
+
+            .category-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 30px;
+                margin-bottom: 15px;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .product-img-container {
+                height: 260px;
+            }
+
+            .product-info {
+                padding: 20px;
+            }
+
+            .product-info h3 {
+                font-size: 18px;
+            }
+
+            .product-features {
+                grid-template-columns: 1fr;
+                gap: 6px;
+                padding: 12px;
+            }
+
+            .feature-item {
+                font-size: 13px;
+            }
+
+            .product-desc {
+                font-size: 13px;
+            }
+
+            .product-surfaces h4 {
+                font-size: 12px;
+            }
+
+            .surface-tag {
+                font-size: 11px;
+                padding: 3px 8px;
+            }
+
+            .slider-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 18px;
+            }
+
+            .weight-options {
+                justify-content: center;
+            }
+
+            .weight-btn {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+
+            footer {
+                padding: 40px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 22px;
+            }
+
+            .hero {
+                padding: 50px 15px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .hero-btn {
+                padding: 12px 24px;
+                font-size: 14px;
+            }
+
+            .section {
+                margin: 40px auto;
+                padding: 0 15px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .section-subtitle {
+                font-size: 13px;
+                margin-bottom: 25px;
+            }
+
+            .product-img-container {
+                height: 230px;
+            }
+
+            .product-info {
+                padding: 15px;
+            }
+
+            .product-info h3 {
+                font-size: 16px;
+                margin-bottom: 10px;
+            }
+
+            footer {
+                padding: 30px 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">🎨 Китоврас</div>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#categories">Каталог</a></li>
+                    <li><a href="#products">Товары</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="nav-right">
+                <button class="burger" id="burger-btn">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Профессиональные материалы для строительных работ</h1>
+            <p>Качественные покрасочные материалы для любых задач: от внутренней отделки до фасадных работ.</p>
+            <a href="#products" class="hero-btn">Смотреть каталог →</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-card">
+            <div class="feature-icon">✅</div>
+            <h3>Гарантия качества</h3>
+            <p>Только сертифицированная продукция от производителей</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">💰</div>
+            <h3>Лучшие цены</h3>
+            <p>Прямые поставки — цены ниже рыночных на 20%</p>
+        </div>
+    </section>
+
+    <section class="section" id="categories">
+        <h2 class="section-title">Категории товаров</h2>
+        <p class="section-subtitle">Выберите категорию, чтобы увидеть товары</p>
+        <div class="categories">
+            <div class="category cat-beton" data-filter="beton">
+                <div class="category-icon">🧱</div>
+                <h3>Бетоноконтакт</h3>
+                <p>Для улучшения сцепления с гладкими поверхностями</p>
+            </div>
+            <div class="category cat-grunt" data-filter="grunt">
+                <div class="category-icon">💧</div>
+                <h3>Грунтовка</h3>
+                <p>Для подготовки поверхностей перед покраской</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="products">
+        <h2 class="section-title">Товары</h2>
+        <p class="section-subtitle" id="products-subtitle">Все товары из каталога</p>
+        <div class="products" id="products-grid">
+
+            <!-- КАРТОЧКА 1: БЕТОНОКОНТАКТ (для внутренних и внешних работ) -->
+            <div class="product" data-category="beton">
+                <div class="product-img-container">
+                    <div class="product-slider" data-product="beton-contact" data-current-weight="5">
+                        <button class="slider-btn slider-prev">‹</button>
+                        <div class="slider-track">
+                            <!-- Слайды для 5 кг -->
+                            <div class="slide active" data-weight="5" data-index="0">
+                                <img src="IMG_20260706_135601_195.jpg" alt="Бетоноконтакт 5 кг">
+                            </div>
+                            <div class="slide" data-weight="5" data-index="1">
+                                <img src="КИТОВРАС Бетоноконтакт 5 кг.pdf_Page_0.jpg" alt="Этикетка 5 кг">
+                            </div>
+                            <!-- Слайды для 10 кг -->
+                            <div class="slide" data-weight="10" data-index="0">
+                                <img src="IMG_20260706_135610_367.jpg" alt="Бетоноконтакт 10 кг">
+                            </div>
+                            <div class="slide" data-weight="10" data-index="1">
+                                <img src="КИТОВРАС Бетоноконтакт 10 кг.pdf_Page_0.jpg" alt="Этикетка 10 кг">
+                            </div>
+                            <!-- Слайды для 20 кг -->
+                            <div class="slide" data-weight="20" data-index="0">
+                                <img src="IMG_20260706_135603_942.jpg" alt="Бетоноконтакт 20 кг">
+                            </div>
+                            <div class="slide" data-weight="20" data-index="1">
+                                <img src="КИТОВРАС Бетоноконтакт 20 кг.pdf_Page_0.jpg" alt="Этикетка 20 кг">
+                            </div>
+                        </div>
+                        <button class="slider-btn slider-next">›</button>
+                        <div class="slider-dots">
+                            <span class="dot active" data-dot-index="0"></span>
+                            <span class="dot" data-dot-index="1"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Бетоноконтакт для внутренних и внешних работ</h3>
+                    
+                    <!-- Выбор веса -->
+                    <div class="weight-selector">
+                        <h4>Выберите фасовку:</h4>
+                        <div class="weight-options">
+                            <button class="weight-btn active" data-weight="5" data-product="beton-contact">5 кг</button>
+                            <button class="weight-btn" data-weight="10" data-product="beton-contact">10 кг</button>
+                            <button class="weight-btn" data-weight="20" data-product="beton-contact">20 кг</button>
+                        </div>
+                    </div>
+
+                    <div class="product-features">
+                        <div class="feature-item">Отличная адгезия</div>
+                        <div class="feature-item">Надёжное сцепление</div>
+                        <div class="feature-item">Прочное покрытие</div>
+                        <div class="feature-item">Легко наносится</div>
+                        <div class="feature-item">Готова к применению</div>
+                        <div class="feature-item">Для внутренних и внешних работ</div>
+                        <div class="feature-item">Кварцевый наполнитель</div>
+                        <div class="feature-item">Расход от 250 г/м²</div>
+                    </div>
+                    
+                    <p class="product-desc">Бетоноконтакт — готовый к применению сцепляющий адгезионный грунт на основе акриловой дисперсии с кварцевым наполнителем. Предназначен для обработки плотных, не впитывающих или слабо впитывающих влагу оснований: бетон, бетонные блоки, бетонные потолки, полы, кирпич и т.п. Обеспечивает надёжное сцепление отделочных материалов с основанием. Уменьшает расход материалов.</p>
+                    
+                    <div class="product-surfaces">
+                        <h4>Идеально подходит для оснований:</h4>
+                        <div class="surfaces-list">
+                            <span class="surface-tag">Бетон</span>
+                            <span class="surface-tag">Кирпич</span>
+                            <span class="surface-tag">Гипсокартон</span>
+                            <span class="surface-tag">Цементные поверхности</span>
+                            <span class="surface-tag">Бетонные блоки</span>
+                            <span class="surface-tag">Бетонные потолки и полы</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 2: БЕТОНОКОНТАКТ С АНТИСЕПТИЧЕСКИМ ЭФФЕКТОМ -->
+            <div class="product" data-category="beton">
+                <div class="product-img-container">
+                    <div class="product-slider" data-product="beton-contact-antiseptic" data-current-weight="5">
+                        <button class="slider-btn slider-prev">‹</button>
+                        <div class="slider-track">
+                            <!-- Слайды для 5 кг -->
+                            <div class="slide active" data-weight="5" data-index="0">
+                                <img src="IMG_20260706_135550_314.jpg" alt="Бетоноконтакт с антисептиком 5 кг">
+                            </div>
+                            <div class="slide" data-weight="5" data-index="1">
+                                <img src="КИТОВРАС Бетоноконтакт с антисептическим эффектом (биозащита) 5 кг.pdf_Page_0.jpg" alt="Этикетка 5 кг">
+                            </div>
+                            <!-- Слайды для 10 кг -->
+                            <div class="slide" data-weight="10" data-index="0">
+                                <img src="IMG_20260706_135557_820.jpg" alt="Бетоноконтакт с антисептиком 10 кг">
+                            </div>
+                            <div class="slide" data-weight="10" data-index="1">
+                                <img src="КИТОВРАС Бетоноконтакт с антисептическим эффектом (биозащита) 10 кг.pdf_Page_0.jpg" alt="Этикетка 10 кг">
+                            </div>
+                            <!-- Слайды для 20 кг -->
+                            <div class="slide" data-weight="20" data-index="0">
+                                <img src="IMG_20260706_135555_604.jpg" alt="Бетоноконтакт с антисептиком 20 кг">
+                            </div>
+                            <div class="slide" data-weight="20" data-index="1">
+                                <img src="КИТОВРАС Бетоноконтакт с антисептическим эффектом (биозащита) 20 кг.pdf_Page_0.jpg" alt="Этикетка 20 кг">
+                            </div>
+                        </div>
+                        <button class="slider-btn slider-next">›</button>
+                        <div class="slider-dots">
+                            <span class="dot active" data-dot-index="0"></span>
+                            <span class="dot" data-dot-index="1"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Бетоноконтакт с антисептическим эффектом (биозащита)</h3>
+                    
+                    <!-- Выбор веса -->
+                    <div class="weight-selector">
+                        <h4>Выберите фасовку:</h4>
+                        <div class="weight-options">
+                            <button class="weight-btn active" data-weight="5" data-product="beton-contact-antiseptic">5 кг</button>
+                            <button class="weight-btn" data-weight="10" data-product="beton-contact-antiseptic">10 кг</button>
+                            <button class="weight-btn" data-weight="20" data-product="beton-contact-antiseptic">20 кг</button>
+                        </div>
+                    </div>
+
+                    <div class="product-features">
+                        <div class="feature-item">Отличная адгезия</div>
+                        <div class="feature-item">Надёжное сцепление</div>
+                        <div class="feature-item">Прочное покрытие</div>
+                        <div class="feature-item">Легко наносится</div>
+                        <div class="feature-item">Антисептическая защита</div>
+                        <div class="feature-item">Биозащита от плесени и грибка</div>
+                        <div class="feature-item">Кварцевый наполнитель</div>
+                        <div class="feature-item">Расход от 250 г/м²</div>
+                        <div class="feature-item">Готова к применению</div>
+                        <div class="feature-item">Для плотных оснований</div>
+                        <div class="feature-item">Срок хранения 12 месяцев</div>
+                        <div class="feature-item">Уменьшает расход материалов</div>
+                    </div>
+                    
+                    <p class="product-desc">Бетоноконтакт с антисептическим эффектом (биозащита) — готовый к применению сцепляющий адгезионный грунт на основе акриловой дисперсии с кварцевым наполнителем и антисептик-биоцидом. Предназначен для обработки плотных, не впитывающих или слабо впитывающих влагу оснований: бетон, бетонные блоки, бетонные потолки, полы, кирпич и т.п. Обеспечивает надёжное сцепление отделочных материалов с основанием и дополнительную защиту от плесени, грибка и биологических поражений. Уменьшает расход материалов.</p>
+                    
+                    <div class="product-surfaces">
+                        <h4>Идеально подходит для оснований:</h4>
+                        <div class="surfaces-list">
+                            <span class="surface-tag">Бетон</span>
+                            <span class="surface-tag">Кирпич</span>
+                            <span class="surface-tag">Гипсокартон</span>
+                            <span class="surface-tag">Цементные поверхности</span>
+                            <span class="surface-tag">Бетонные блоки</span>
+                            <span class="surface-tag">Бетонные потолки и полы</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 3: БЕТОНОКОНТАКТ УНИВЕРСАЛЬНЫЙ -->
+            <div class="product" data-category="beton">
+                <div class="product-img-container">
+                    <div class="product-slider" data-product="beton-contact-universal" data-current-weight="5">
+                        <button class="slider-btn slider-prev">‹</button>
+                        <div class="slider-track">
+                            <!-- Слайды для 5 кг -->
+                            <div class="slide active" data-weight="5" data-index="0">
+                                <img src="IMG_20260706_135233_602.jpg" alt="Бетоноконтакт Универсальный 5 кг">
+                            </div>
+                            <div class="slide" data-weight="5" data-index="1">
+                                <img src="КИТОВРАС Бетоноконтакт Универсальный 5 кг.pdf_Page_0.jpg" alt="Этикетка 5 кг">
+                            </div>
+                            <!-- Слайды для 10 кг -->
+                            <div class="slide" data-weight="10" data-index="0">
+                                <img src="IMG_20260706_135547_597.jpg" alt="Бетоноконтакт Универсальный 10 кг">
+                            </div>
+                            <div class="slide" data-weight="10" data-index="1">
+                                <img src="КИТОВРАС Бетоноконтакт Универсальный 10 кг.pdf_Page_0.jpg" alt="Этикетка 10 кг">
+                            </div>
+                            <!-- Слайды для 20 кг -->
+                            <div class="slide" data-weight="20" data-index="0">
+                                <img src="IMG_20260706_135544_137.jpg" alt="Бетоноконтакт Универсальный 20 кг">
+                            </div>
+                            <div class="slide" data-weight="20" data-index="1">
+                                <img src="КИТОВРАС Бетоноконтакт Универсальный 20 кг.pdf_Page_0.jpg" alt="Этикетка 20 кг">
+                            </div>
+                        </div>
+                        <button class="slider-btn slider-next">›</button>
+                        <div class="slider-dots">
+                            <span class="dot active" data-dot-index="0"></span>
+                            <span class="dot" data-dot-index="1"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Бетоноконтакт Универсальный</h3>
+                    
+                    <!-- Выбор веса -->
+                    <div class="weight-selector">
+                        <h4>Выберите фасовку:</h4>
+                        <div class="weight-options">
+                            <button class="weight-btn active" data-weight="5" data-product="beton-contact-universal">5 кг</button>
+                            <button class="weight-btn" data-weight="10" data-product="beton-contact-universal">10 кг</button>
+                            <button class="weight-btn" data-weight="20" data-product="beton-contact-universal">20 кг</button>
+                        </div>
+                    </div>
+
+                    <div class="product-features">
+                        <div class="feature-item">Отличная адгезия</div>
+                        <div class="feature-item">Надёжное сцепление</div>
+                        <div class="feature-item">Прочное покрытие</div>
+                        <div class="feature-item">Легко наносится</div>
+                        <div class="feature-item">Готова к применению</div>
+                        <div class="feature-item">Для внутренних и внешних работ</div>
+                        <div class="feature-item">Кварцевый наполнитель</div>
+                        <div class="feature-item">Расход от 250 г/м²</div>
+                        <div class="feature-item">Универсальное применение</div>
+                        <div class="feature-item">Уменьшает расход материалов</div>
+                    </div>
+                    
+                    <p class="product-desc">Бетоноконтакт Универсальный — готовый к применению сцепляющий адгезионный грунт на основе акриловой дисперсии с кварцевым наполнителем. Предназначен для обработки плотных, не впитывающих или слабо впитывающих влагу оснований: бетон, бетонные блоки, бетонные потолки, полы, кирпич, гипсокартон и т.п. Обеспечивает надёжное сцепление отделочных материалов с основанием. Уменьшает расход материалов. Подходит для широкого спектра строительных задач.</p>
+                    
+                    <div class="product-surfaces">
+                        <h4>Идеально подходит для оснований:</h4>
+                        <div class="surfaces-list">
+                            <span class="surface-tag">Бетон</span>
+                            <span class="surface-tag">Кирпич</span>
+                            <span class="surface-tag">Гипсокартон</span>
+                            <span class="surface-tag">Цементные поверхности</span>
+                            <span class="surface-tag">Бетонные блоки</span>
+                            <span class="surface-tag">Бетонные потолки и полы</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Грунтовки -->
+            <div class="product" data-category="grunt">
+                <div class="product-img-container">
+                    <div class="product-slider">
+                        <button class="slider-btn slider-prev">‹</button>
+                        <div class="slider-track">
+                            <div class="slide active"><img src="grunt-yellow-1.jpg" alt="Грунтовка"></div>
+                            <div class="slide"><img src="grunt-yellow-2.jpg" alt="Грунтовка вид 2"></div>
+                        </div>
+                        <button class="slider-btn slider-next">›</button>
+                        <div class="slider-dots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Грунтовка глубокого проникновения акриловая 5% 10л</h3>
+                    <div class="product-features">
+                        <div class="feature-item">Глубокое проникновение</div>
+                        <div class="feature-item">Улучшает адгезию</div>
+                        <div class="feature-item">Снижает впитываемость</div>
+                        <div class="feature-item">Легко наносится</div>
+                        <div class="feature-item">Готова к применению</div>
+                        <div class="feature-item">Для пористых оснований</div>
+                        <div class="feature-item">Уменьшает расход материалов</div>
+                        <div class="feature-item">5% сухого остатка</div>
+                    </div>
+                    <p class="product-desc">Грунтовка на основе акрила для предварительной обработки, подготовки и обеспыливания поверхностей. Применяется для внутренних и внешних работ. Идеально подходит для бетона, кирпича, штукатурки, гипсокартона и цементных поверхностей.</p>
+                    <div class="product-surfaces">
+                        <h4>Идеально подходит для оснований:</h4>
+                        <div class="surfaces-list">
+                            <span class="surface-tag">Бетон</span>
+                            <span class="surface-tag">Кирпич</span>
+                            <span class="surface-tag">Штукатурка</span>
+                            <span class="surface-tag">Гипсокартон</span>
+                            <span class="surface-tag">Цементные поверхности</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product" data-category="grunt">
+                <div class="product-img-container">
+                    <div class="product-slider">
+                        <button class="slider-btn slider-prev">‹</button>
+                        <div class="slider-track">
+                            <div class="slide active"><img src="grunt-purple-1.jpg" alt="Грунтовка Антисептик"></div>
+                            <div class="slide"><img src="grunt-purple-2.jpg" alt="Грунтовка Антисептик вид 2"></div>
+                        </div>
+                        <button class="slider-btn slider-next">›</button>
+                        <div class="slider-dots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Грунтовка глубокого проникновения акриловая «Антисептик» 10л</h3>
+                    <div class="product-features">
+                        <div class="feature-item">Глубокое проникновение</div>
+                        <div class="feature-item">Улучшает адгезию</div>
+                        <div class="feature-item">Снижает впитываемость</div>
+                        <div class="feature-item">Легко наносится</div>
+                        <div class="feature-item">Антисептическая защита</div>
+                        <div class="feature-item">Готова к применению</div>
+                        <div class="feature-item">Для пористых оснований</div>
+                        <div class="feature-item">Уменьшает расход материалов</div>
+                    </div>
+                    <p class="product-desc">Грунтовка на основе акрила с антисептической добавкой для предварительной обработки поверхностей. Защищает от плесени и грибка. Применяется для внутренних и внешних работ.</p>
+                    <div class="product-surfaces">
+                        <h4>Идеально подходит для оснований:</h4>
+                        <div class="surfaces-list">
+                            <span class="surface-tag">Бетон</span>
+                            <span class="surface-tag">Кирпич</span>
+                            <span class="surface-tag">Штукатурка</span>
+                            <span class="surface-tag">Гипсокартон</span>
+                            <span class="surface-tag">Цементные поверхности</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product" data-category="grunt">
+                <div class="product-img-container">
+                    <div class="product-slider">
+                        <button class="slider-btn slider-prev">‹</button>
+                        <div class="slider-track">
+                            <div class="slide active"><img src="IMG_20260704_160047_741.jpg" alt="Грунтовка"></div>
+                            <div class="slide"><img src="Китоврас Грунтовка Глубокого проникновения 10л.pdf_Page_0.jpg" alt="Грунтовка вид 2"></div>
+                        </div>
+                        <button class="slider-btn slider-next">›</button>
+                        <div class="slider-dots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Грунтовка глубокого проникновения акриловая 10л</h3>
+                    <div class="product-features">
+                        <div class="feature-item">Глубокое проникновение</div>
+                        <div class="feature-item">Улучшает адгезию</div>
+                        <div class="feature-item">Снижает впитываемость</div>
+                        <div class="feature-item">Легко наносится</div>
+                        <div class="feature-item">Цветовой индикатор</div>
+                        <div class="feature-item">Готова к применению</div>
+                        <div class="feature-item">Для пористых оснований</div>
+                        <div class="feature-item">Уменьшает расход материалов</div>
+                    </div>
+                    <p class="product-desc">Грунтовка на основе акрила с цветовым индикатором для контроля качества нанесения. Предназначена для предварительной обработки бетона, кирпича, газосиликата, цементных штукатурок, гипсокартона и гипсовых оснований. Обеспечивает надежное сцепление отделочных материалов с основанием.</p>
+                    <div class="product-surfaces">
+                        <h4>Идеально подходит для оснований:</h4>
+                        <div class="surfaces-list">
+                            <span class="surface-tag">Бетон</span>
+                            <span class="surface-tag">Кирпич</span>
+                            <span class="surface-tag">Газосиликат</span>
+                            <span class="surface-tag">Штукатурка</span>
+                            <span class="surface-tag">Гипсокартон</span>
+                            <span class="surface-tag">Гипсовые основания</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product" data-category="grunt">
+                <div class="product-img-container">
+                    <div class="product-slider">
+                        <button class="slider-btn slider-prev">‹</button>
+                        <div class="slider-track">
+                            <div class="slide active"><img src="IMG_20260704_160242_654.jpg" alt="Грунтовка для дерева"></div>
+                            <div class="slide"><img src="Китоврас Грунтовка Для Деревянных поверхностей 10л.pdf_Page_0.jpg" alt="Грунтовка для дерева вид 2"></div>
+                        </div>
+                        <button class="slider-btn slider-next">›</button>
+                        <div class="slider-dots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Грунтовка глубокого проникновения акриловая для деревянных поверхностей 10л</h3>
+                    <div class="product-features">
+                        <div class="feature-item">Глубокое проникновение</div>
+                        <div class="feature-item">Улучшает адгезию</div>
+                        <div class="feature-item">Снижает впитываемость</div>
+                        <div class="feature-item">Легко наносится</div>
+                        <div class="feature-item">Для внутренних и внешних работ</div>
+                        <div class="feature-item">Готова к применению</div>
+                        <div class="feature-item">Антисептическая защита</div>
+                        <div class="feature-item">Уменьшает расход материалов</div>
+                    </div>
+                    <p class="product-desc">Специализированная грунтовка для предварительной обработки деревянных поверхностей. Улучшает сцепление лакокрасочных материалов с основанием, защищает от плесени и грибка. Подходит для внутренних и внешних работ. Не допускает появления смоляных пятен на древесине.</p>
+                    <div class="product-surfaces">
+                        <h4>Идеально подходит для оснований:</h4>
+                        <div class="surfaces-list">
+                            <span class="surface-tag">Дерево</span>
+                            <span class="surface-tag">ДСП, ДВП</span>
+                            <span class="surface-tag">Фанера, OSB</span>
+                            <span class="surface-tag">Брус, бревно</span>
+                            <span class="surface-tag">Вагонка</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product" data-category="grunt">
+                <div class="product-img-container">
+                    <div class="product-slider">
+                        <button class="slider-btn slider-prev">‹</button>
+                        <div class="slider-track">
+                            <div class="slide active"><img src="IMG_20260704_160434_289.jpg" alt="Грунтовка концентрат 1:4"></div>
+                            <div class="slide"><img src="Китоврас Грунтовка Концентрат 1 к 4 10л.pdf_Page_0.jpg" alt="Грунтовка концентрат 1:4 вид 2"></div>
+                        </div>
+                        <button class="slider-btn slider-next">›</button>
+                        <div class="slider-dots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Грунтовка концентрированная акриловая 1:4 10л</h3>
+                    <div class="product-features">
+                        <div class="feature-item">Глубокое проникновение</div>
+                        <div class="feature-item">Улучшает адгезию</div>
+                        <div class="feature-item">Снижает впитываемость</div>
+                        <div class="feature-item">Легко наносится</div>
+                        <div class="feature-item">Концентрат 1:4</div>
+                        <div class="feature-item">Готова к применению</div>
+                        <div class="feature-item">Для пористых оснований</div>
+                        <div class="feature-item">Уменьшает расход материалов</div>
+                    </div>
+                    <p class="product-desc">Концентрированная акриловая грунтовка с соотношением разведения 1:4. Предназначена для предварительной обработки, подготовки и обеспыливания поверхностей: бетона, кирпича, стяжки, цементных и гипсовых штукатурок, гипсокартона. Экономичный расход — из 10 л концентрата получается до 40 л готового раствора.</p>
+                    <div class="product-surfaces">
+                        <h4>Идеально подходит для оснований:</h4>
+                        <div class="surfaces-list">
+                            <span class="surface-tag">Бетон</span>
+                            <span class="surface-tag">Кирпич</span>
+                            <span class="surface-tag">Штукатурка</span>
+                            <span class="surface-tag">Гипсокартон</span>
+                            <span class="surface-tag">Цементные поверхности</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product" data-category="grunt">
+                <div class="product-img-container">
+                    <div class="product-slider">
+                        <button class="slider-btn slider-prev">‹</button>
+                        <div class="slider-track">
+                            <div class="slide active"><img src="IMG_20260704_160804_757.jpg" alt="Грунтовка морозостойкая"></div>
+                            <div class="slide"><img src="Китоврас Грунтовка Морозостойкая 10л.pdf_Page_0.jpg" alt="Грунтовка морозостойкая вид 2"></div>
+                        </div>
+                        <button class="slider-btn slider-next">›</button>
+                        <div class="slider-dots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Грунтовка глубокого проникновения акриловая морозостойкая 10л</h3>
+                    <div class="product-features">
+                        <div class="feature-item">Глубокое проникновение</div>
+                        <div class="feature-item">Улучшает адгезию</div>
+                        <div class="feature-item">Снижает впитываемость</div>
+                        <div class="feature-item">Легко наносится</div>
+                        <div class="feature-item">Морозостойкая</div>
+                        <div class="feature-item">Для внутренних и внешних работ</div>
+                        <div class="feature-item">Готова к применению</div>
+                        <div class="feature-item">Уменьшает расход материалов</div>
+                    </div>
+                    <p class="product-desc">Морозостойкая акриловая грунтовка глубокого проникновения для внутренних и внешних работ. Выдерживает 5 циклов замораживания-оттаивания при температуре не ниже −20 °C сроком не более 1 месяца при транспортировке. Применяется для предварительной обработки бетона, кирпича, стяжки, цементных и гипсовых штукатурок, гипсокартона.</p>
+                    <div class="product-surfaces">
+                        <h4>Идеально подходит для оснований:</h4>
+                        <div class="surfaces-list">
+                            <span class="surface-tag">Бетон</span>
+                            <span class="surface-tag">Кирпич</span>
+                            <span class="surface-tag">Штукатурка</span>
+                            <span class="surface-tag">Гипсокартон</span>
+                            <span class="surface-tag">Цементные поверхности</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product" data-category="grunt">
+                <div class="product-img-container">
+                    <div class="product-slider">
+                        <button class="slider-btn slider-prev">‹</button>
+                        <div class="slider-track">
+                            <div class="slide active"><img src="IMG_20260704_160955_529.jpg" alt="Грунтовка"></div>
+                            <div class="slide"><img src="Китоврас Грунтовка с Индикатором 10л.pdf_Page_0.jpg" alt="Грунтовка вид 2"></div>
+                        </div>
+                        <button class="slider-btn slider-next">›</button>
+                        <div class="slider-dots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Грунтовка глубокого проникновения акриловая 10л</h3>
+                    <div class="product-features">
+                        <div class="feature-item">Глубокое проникновение</div>
+                        <div class="feature-item">Улучшает адгезию</div>
+                        <div class="feature-item">Снижает впитываемость</div>
+                        <div class="feature-item">Легко наносится</div>
+                        <div class="feature-item">Цветовой индикатор</div>
+                        <div class="feature-item">Для внутренних и внешних работ</div>
+                        <div class="feature-item">Готова к применению</div>
+                        <div class="feature-item">Уменьшает расход материалов</div>
+                    </div>
+                    <p class="product-desc">Акриловая грунтовка глубокого проникновения с цветовым индикатором для контроля равномерности нанесения. Предназначена для предварительной обработки, подготовки и обеспыливания поверхностей: бетона, кирпича, стяжки, цементных и гипсовых штукатурок, гипсокартона. Улучшает адгезию отделочных материалов с основанием.</p>
+                    <div class="product-surfaces">
+                        <h4>Идеально подходит для оснований:</h4>
+                        <div class="surfaces-list">
+                            <span class="surface-tag">Бетон</span>
+                            <span class="surface-tag">Кирпич</span>
+                            <span class="surface-tag">Штукатурка</span>
+                            <span class="surface-tag">Гипсокартон</span>
+                            <span class="surface-tag">Цементные поверхности</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product" data-category="grunt">
+                <div class="product-img-container">
+                    <div class="product-slider">
+                        <button class="slider-btn slider-prev">‹</button>
+                        <div class="slider-track">
+                            <div class="slide active"><img src="IMG_20260704_161209_042.jpg" alt="Грунтовка стандартная"></div>
+                            <div class="slide"><img src="Китоврас Грунтовка Стандартная 10л.pdf_Page_0.jpg" alt="Грунтовка стандартная вид 2"></div>
+                        </div>
+                        <button class="slider-btn slider-next">›</button>
+                        <div class="slider-dots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Грунтовка стандартная акриловая 10л</h3>
+                    <div class="product-features">
+                        <div class="feature-item">Глубокое проникновение</div>
+                        <div class="feature-item">Улучшает адгезию</div>
+                        <div class="feature-item">Снижает впитываемость</div>
+                        <div class="feature-item">Легко наносится</div>
+                        <div class="feature-item">Готова к применению</div>
+                        <div class="feature-item">Для пористых оснований</div>
+                        <div class="feature-item">Антисептическая добавка</div>
+                        <div class="feature-item">Уменьшает расход материалов</div>
+                    </div>
+                    <p class="product-desc">Стандартная акриловая грунтовка для предварительной обработки, подготовки и обеспыливания поверхностей. Предназначена для бетона, кирпича, газосиликата, цементных штукатурок, гипсокартона. Применяется перед нанесением штукатурок, красок, шпаклевок, клеевых составов и других отделочных материалов.</p>
+                    <div class="product-surfaces">
+                        <h4>Идеально подходит для оснований:</h4>
+                        <div class="surfaces-list">
+                            <span class="surface-tag">Бетон</span>
+                            <span class="surface-tag">Кирпич</span>
+                            <span class="surface-tag">Штукатурка</span>
+                            <span class="surface-tag">Гипсокартон</span>
+                            <span class="surface-tag">Цементные поверхности</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product" data-category="grunt">
+                <div class="product-img-container">
+                    <div class="product-slider">
+                        <button class="slider-btn slider-prev">‹</button>
+                        <div class="slider-track">
+                            <div class="slide active"><img src="IMG_20260704_161402_760.jpg" alt="Грунтовка универсальная"></div>
+                            <div class="slide"><img src="Китоврас Грунтовка Универсальная 10л.pdf_Page_0.jpg" alt="Грунтовка универсальная вид 2"></div>
+                        </div>
+                        <button class="slider-btn slider-next">›</button>
+                        <div class="slider-dots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Грунтовка универсальная акриловая 10л</h3>
+                    <div class="product-features">
+                        <div class="feature-item">Глубокое проникновение</div>
+                        <div class="feature-item">Улучшает адгезию</div>
+                        <div class="feature-item">Снижает впитываемость</div>
+                        <div class="feature-item">Легко наносится</div>
+                        <div class="feature-item">Укрепляет сцепление</div>
+                        <div class="feature-item">Готова к применению</div>
+                        <div class="feature-item">Для пористых оснований</div>
+                        <div class="feature-item">Уменьшает расход материалов</div>
+                    </div>
+                    <p class="product-desc">Универсальная акриловая грунтовка для предварительной обработки, укрепления сцепления и обеспыливания поверхностей. Предназначена для бетона, кирпича, газосиликата, цементных штукатурок, гипсокартона, гипсоволокна и др. Применяется перед нанесением штукатурок, красок, шпаклевок, клеевых составов и других отделочных материалов.</p>
+                    <div class="product-surfaces">
+                        <h4>Идеально подходит для оснований:</h4>
+                        <div class="surfaces-list">
+                            <span class="surface-tag">Бетон</span>
+                            <span class="surface-tag">Кирпич</span>
+                            <span class="surface-tag">Газосиликат</span>
+                            <span class="surface-tag">Штукатурка</span>
+                            <span class="surface-tag">Гипсокартон</span>
+                            <span class="surface-tag">Гипсоволокно</span>
+                            <span class="surface-tag">Цементные поверхности</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="contacts">
+        <div class="footer-text">
+            Для заказа звоните по номеру телефона <a href="tel:+79832955579">+7 983 295 55 79</a>
+        </div>
+    </footer>
+
+    <script>
+        // Плавный скролл
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('nav-menu').classList.remove('open');
+            });
+        });
+
+        // Бургер-меню
+        const burgerBtn = document.getElementById('burger-btn');
+        const navMenu = document.getElementById('nav-menu');
+        burgerBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('open');
+            burgerBtn.textContent = navMenu.classList.contains('open') ? '✕' : '☰';
+        });
+
+        // Фильтрация категорий
+        const categories = document.querySelectorAll('.category');
+        const products = document.querySelectorAll('.product');
+        const subtitle = document.getElementById('products-subtitle');
+
+        categories.forEach(cat => {
+            cat.addEventListener('click', () => {
+                const filter = cat.dataset.filter;
+                const isActive = cat.classList.contains('active');
+
+                categories.forEach(c => c.classList.remove('active'));
+
+                if (isActive) {
+                    products.forEach(p => p.style.display = 'block');
+                    subtitle.textContent = 'Все товары из каталога';
+                } else {
+                    cat.classList.add('active');
+                    products.forEach(p => {
+                        p.style.display = p.dataset.category === filter ? 'block' : 'none';
+                    });
+                    subtitle.textContent = `Товары категории: ${cat.querySelector('h3').textContent}`;
+                }
+
+                document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // ===== ОБЫЧНЫЕ СЛАЙДЕРЫ (грунтовки) =====
+        document.querySelectorAll('.product-slider:not([data-product])').forEach(slider => {
+            const slides = slider.querySelectorAll('.slide');
+            const dots = slider.querySelectorAll('.dot');
+            const prevBtn = slider.querySelector('.slider-prev');
+            const nextBtn = slider.querySelector('.slider-next');
+            let current = 0;
+
+            function goToSlide(index) {
+                slides[current].classList.remove('active');
+                dots[current].classList.remove('active');
+                current = (index + slides.length) % slides.length;
+                slides[current].classList.add('active');
+                dots[current].classList.add('active');
+            }
+
+            prevBtn.addEventListener('click', () => goToSlide(current - 1));
+            nextBtn.addEventListener('click', () => goToSlide(current + 1));
+
+            dots.forEach((dot, i) => {
+                dot.addEventListener('click', () => goToSlide(i));
+            });
+
+            let touchStartX = 0;
+            slider.addEventListener('touchstart', (e) => {
+                touchStartX = e.touches[0].clientX;
+            }, { passive: true });
+            slider.addEventListener('touchend', (e) => {
+                const diff = touchStartX - e.changedTouches[0].clientX;
+                if (Math.abs(diff) > 50) {
+                    if (diff > 0) goToSlide(current + 1);
+                    else goToSlide(current - 1);
+                }
+            }, { passive: true });
+        });
+
+        // ===== СЛАЙДЕРЫ С ВЫБОРОМ ВЕСА (бетоноконтакты) =====
+        document.querySelectorAll('.product-slider[data-product]').forEach(slider => {
+            const productId = slider.dataset.product;
+            let currentWeight = slider.dataset.currentWeight || '5';
+            let currentIndex = 0; // 0 = ведро, 1 = этикетка
+
+            const allSlides = slider.querySelectorAll('.slide');
+            const dots = slider.querySelectorAll('.dot');
+            const prevBtn = slider.querySelector('.slider-prev');
+            const nextBtn = slider.querySelector('.slider-next');
+
+            // Получить слайды текущего веса
+            function getWeightSlides() {
+                return Array.from(allSlides).filter(s => s.dataset.weight === currentWeight);
+            }
+
+            // Обновить отображение: показать только один слайд текущего веса
+            function updateSlider() {
+                // Скрыть ВСЕ слайды
+                allSlides.forEach(s => s.classList.remove('active'));
+                // Сбросить ВСЕ точки
+                dots.forEach(d => d.classList.remove('active'));
+
+                // Найти нужный слайд
+                const weightSlides = getWeightSlides();
+                const targetSlide = weightSlides.find(s => parseInt(s.dataset.index) === currentIndex);
+                
+                if (targetSlide) {
+                    targetSlide.classList.add('active');
+                }
+
+                // Активировать соответствующую точку
+                if (dots[currentIndex]) {
+                    dots[currentIndex].classList.add('active');
+                }
+            }
+
+            // Переключение на следующий/предыдущий слайд внутри текущего веса
+            function goToSlide(index) {
+                const weightSlides = getWeightSlides();
+                currentIndex = (index + weightSlides.length) % weightSlides.length;
+                updateSlider();
+            }
+
+            prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+            nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+            dots.forEach((dot, i) => {
+                dot.addEventListener('click', () => goToSlide(i));
+            });
+
+            // Свайп
+            let touchStartX = 0;
+            slider.addEventListener('touchstart', (e) => {
+                touchStartX = e.touches[0].clientX;
+            }, { passive: true });
+            slider.addEventListener('touchend', (e) => {
+                const diff = touchStartX - e.changedTouches[0].clientX;
+                if (Math.abs(diff) > 50) {
+                    if (diff > 0) goToSlide(currentIndex + 1);
+                    else goToSlide(currentIndex - 1);
+                }
+            }, { passive: true });
+
+            // Инициализация
+            updateSlider();
+
+            // ===== ВЫБОР ВЕСА =====
+            document.querySelectorAll(`.weight-btn[data-product="${productId}"]`).forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Убрать active со всех кнопок этого продукта
+                    document.querySelectorAll(`.weight-btn[data-product="${productId}"]`).forEach(b => {
+                        b.classList.remove('active');
+                    });
+                    // Добавить active нажатой
+                    this.classList.add('active');
+
+                    // Сменить вес и сбросить на первый слайд (ведро)
+                    currentWeight = this.dataset.weight;
+                    currentIndex = 0;
+                    slider.dataset.currentWeight = currentWeight;
+                    updateSlider();
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
